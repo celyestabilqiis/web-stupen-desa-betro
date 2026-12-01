@@ -156,9 +156,9 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-9 border-b border-brand-900/60 pb-9 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
             <section aria-labelledby="footer-identity-title">
-                <div class="mb-4 flex items-center gap-3">
-                    <img src="{{ asset('assets/images/logo-betro.png') }}" alt="Lambang Desa Betro" class="h-12 w-12 rounded-full border border-brand-400/50 bg-white object-contain p-1">
-                    <div><h2 id="footer-identity-title" class="text-sm font-extrabold tracking-wide text-white">PEMERINTAH DESA BETRO</h2><p class="mt-1 text-xs text-brand-100/75">Portal resmi desa</p></div>
+                <div class="footer-identity-row mb-4">
+                    <img src="{{ asset('assets/images/logo-betro.png') }}" alt="Lambang Desa Betro" class="footer-identity-logo h-12 w-12 rounded-full border border-brand-400/50 bg-white object-contain p-1">
+                    <div class="footer-identity-copy"><h2 id="footer-identity-title">PEMERINTAH DESA BETRO</h2><p class="mt-1 text-xs text-brand-100/75">Portal resmi desa Betro</p></div>
                 </div>
                 <p class="text-sm leading-relaxed text-brand-100/80">Kecamatan Kemlagi<br>Kabupaten Mojokerto<br>Provinsi Jawa Timur</p>
                 <p class="mt-3 text-sm leading-relaxed text-brand-100/70">Informasi desa, layanan, dan potensi lokal Desa Betro.</p>
@@ -168,7 +168,7 @@
                 <h2 id="footer-contact-title" class="mb-4 text-xs font-extrabold uppercase tracking-[.14em] text-[#e5c36f]">Hubungi Kami</h2>
                 <ul class="space-y-3 text-sm text-brand-100/80">
                     <li class="flex items-start gap-3"><svg class="mt-0.5 h-4 w-4 flex-none text-[#e5c36f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 5a2 2 0 012-2h3l2 5-2 1a14 14 0 007 7l1-2 5 2v3a2 2 0 01-2 2C10 21 3 14 3 5z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Telepon/WhatsApp<br><span class="text-xs text-brand-100/60">Belum tersedia</span></span></li>
-                    <li class="flex items-start gap-3"><svg class="mt-0.5 h-4 w-4 flex-none text-[#e5c36f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Email resmi<br><span class="text-xs text-brand-100/60">Belum tersedia</span></span></li>
+                    <li class="flex items-start gap-3"><svg class="mt-0.5 h-4 w-4 flex-none text-[#e5c36f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Email resmi<br><span class="text-xs text-brand-100/60">desabetro.02@gmail.com</span></span></li>
                     <li class="flex items-start gap-3"><svg class="mt-0.5 h-4 w-4 flex-none text-[#e5c36f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1116 0z" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke-width="1.8"/></svg><span>Alamat wilayah<br><span class="text-xs text-brand-100/60">Desa Betro, Kecamatan Kemlagi, Kabupaten Mojokerto, Jawa Timur</span></span></li>
                 </ul>
             </section>

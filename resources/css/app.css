@@ -1,5 +1,52 @@
 @import 'tailwindcss';
 
+html {
+    font-size: 17px;
+}
+
+/* Accessible type scale shared by admin pages and controls. */
+body {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+body :is(p, li, dd, dt, label, input, select, textarea, td, th, span, a, button) {
+    font-size: max(16px, 1rem);
+    line-height: 1.55;
+}
+
+body :is(p, li, dd, dt, td, th) {
+    font-size: max(18px, 1rem);
+}
+
+body .text-xs,
+body [class~="text-[10px]"],
+body [class~="text-[11px]"],
+body [class~="text-[9px]"] {
+    font-size: 16px !important;
+    line-height: 1.45;
+}
+
+body .text-sm {
+    font-size: 18px !important;
+    line-height: 1.5;
+}
+
+body .text-base {
+    font-size: 19px !important;
+    line-height: 1.4;
+}
+
+body .text-lg {
+    font-size: 21px !important;
+    line-height: 1.35;
+}
+
+body .text-xl {
+    font-size: 23px !important;
+    line-height: 1.3;
+}
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../../resources/views/**/*.blade.php';

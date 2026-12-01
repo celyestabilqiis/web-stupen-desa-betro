@@ -98,6 +98,8 @@ class UmkmAdminController extends Controller
     private function validated(Request $request): array
     {
         $request->merge([
+            'deskripsi_singkat_alignment' => $request->input('deskripsi_singkat_alignment', 'left'),
+            'deskripsi_lengkap_alignment' => $request->input('deskripsi_lengkap_alignment', 'left'),
             'products' => collect($request->input('products', []))
                 ->filter(fn ($product): bool => is_array($product) && filled($product['nama_produk'] ?? null))
                 ->values()
@@ -107,7 +109,8 @@ class UmkmAdminController extends Controller
         return $request->validate([
             'nama_usaha' => ['required', 'string', 'max:255'], 'kategori' => ['required', 'string', 'max:120'],
             'nama_pemilik' => ['nullable', 'string', 'max:255'], 'alamat' => ['nullable', 'string'],
-            'deskripsi_singkat' => ['nullable', 'string', 'max:500'], 'deskripsi_lengkap' => ['nullable', 'string'],
+            'deskripsi_singkat' => ['nullable', 'string', 'max:500'], 'deskripsi_singkat_alignment' => ['required', 'in:left,center,right,justify'], 'deskripsi_lengkap' => ['nullable', 'string'],
+            'deskripsi_lengkap_alignment' => ['required', 'in:left,center,right,justify'],
             'tahun_berdiri' => ['nullable', 'string', 'max:100'], 'jam_operasional' => ['nullable', 'string', 'max:255'],
             'whatsapp' => ['nullable', 'string', 'max:30'],
             'status' => ['required', 'in:draft,terbit'], 'is_demo' => ['nullable', 'boolean'],

@@ -78,7 +78,7 @@
                 @endif
 
                 <!-- 5 & 6. Isi Artikel HTML dari Editor dengan Tipografi Rapi -->
-                <div class="tiptap-content text-gray-800 leading-relaxed text-base">
+                <div class="tiptap-content article-content text-gray-800 leading-relaxed text-base">
                     {!! $arsip->isi !!}
                 </div>
 
