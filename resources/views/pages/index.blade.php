@@ -13,10 +13,7 @@
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-36 lg:pt-40 pb-20 lg:pb-24 w-full z-10">
      <div class="max-w-2xl">
       <!-- Judul Utama -->
-      <h1 class="home-hero-title text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.15] tracking-tight mb-4">
-       <span class="home-title-line home-title-line-main">Selamat Datang di Website Resmi</span>
-       <span class="home-title-line home-title-line-accent">Desa Betro</span>
-      </h1>
+      <h1 class="home-hero-title text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.15] tracking-tight mb-4">Selamat Datang di Website Resmi Desa Betro</h1>
       <!-- Subtitle -->
       <p class="text-base sm:text-lg text-white/90 font-medium leading-relaxed mb-8 max-w-xl">
        Pusat informasi, dan Dokumentasi Pemerintah Desa Betro untuk masyarakat.

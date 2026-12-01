@@ -281,4 +281,45 @@ class ArsipTest extends TestCase
         $this->assertStringNotContainsString('<script>', $arsip->isi);
         $this->assertStringContainsString('Aman', $arsip->isi);
     }
+
+    public function test_article_table_markup_survives_sanitization_and_is_rendered_on_public_detail(): void
+    {
+        Storage::fake('public');
+        $user = User::factory()->create();
+        $tableHtml = '<table><caption>Rekap</caption><colgroup><col span="2"></colgroup><thead><tr><th colspan="2" align="center">Header</th></tr></thead><tbody><tr><td rowspan="2">'.str_repeat('teks-panjang-', 20).'</td><td>Nilai</td></tr></tbody><tfoot><tr><td colspan="2">Catatan</td></tr></tfoot></table><script>alert("xss")</script>';
+
+        $this->actingAs($user)->post(route('admin.arsip.store'), [
+            'judul' => 'Arsip Tabel',
+            'kategori' => 'arsip_desa',
+            'tipe' => 'artikel',
+            'tanggal' => '2026-11-20',
+            'status' => 'terbit',
+            'isi' => $tableHtml,
+            'gambar_sampul' => UploadedFile::fake()->create('sampul.jpg', 1024, 'image/jpeg'),
+        ])->assertRedirect(route('admin.arsip.index'));
+
+        $arsip = Arsip::where('judul', 'Arsip Tabel')->firstOrFail();
+        foreach (['<table', '<caption', '<colgroup', '<col', '<thead', '<tbody', '<tfoot', '<tr', '<th', '<td', 'colspan="2"', 'rowspan="2"', 'align="center"'] as $markup) {
+            $this->assertStringContainsString($markup, $arsip->isi);
+        }
+        $this->assertStringNotContainsString('<script>', $arsip->isi);
+
+        $this->get(route('pages.arsip.show', $arsip->slug))
+            ->assertOk()
+            ->assertSee('<div class="tiptap-content article-content', false)
+            ->assertSee('<table', false)
+            ->assertSee('<tfoot', false)
+            ->assertSee(str_repeat('teks-panjang-', 20), false);
+
+        $this->actingAs($user)->put(route('admin.arsip.update', $arsip), [
+            'judul' => 'Arsip Tabel Diperbarui',
+            'kategori' => 'arsip_desa',
+            'tipe' => 'artikel',
+            'tanggal' => '2026-11-20',
+            'status' => 'terbit',
+            'isi' => $tableHtml,
+        ])->assertRedirect(route('admin.arsip.index'));
+
+        $this->assertStringContainsString('<tfoot', $arsip->fresh()->isi);
+    }
 }

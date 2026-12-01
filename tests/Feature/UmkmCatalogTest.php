@@ -99,6 +99,8 @@ class UmkmCatalogTest extends TestCase
         $admin = User::factory()->create();
         $this->actingAs($admin)->post(route('admin.umkm.store'), [
             'nama_usaha' => 'Dapur Contoh', 'kategori' => 'Kuliner dan Makanan', 'status' => 'draft',
+            'deskripsi_singkat' => 'Kue rumahan dengan bahan pilihan', 'deskripsi_singkat_alignment' => 'center',
+            'deskripsi_lengkap' => 'Usaha kue rumahan yang dibuat setiap pagi.', 'deskripsi_lengkap_alignment' => 'right',
             'products' => [
                 ['nama_produk' => 'Bolu Pisang', 'harga' => 25000, 'satuan' => 'per loyang', 'tersedia' => 1],
                 ['nama_produk' => 'Brownies', 'harga' => 35000, 'satuan' => 'per kotak', 'tersedia' => 1],
@@ -106,22 +108,40 @@ class UmkmCatalogTest extends TestCase
         ])->assertRedirect(route('admin.umkm.index'));
 
         $umkm = Umkm::with('products')->firstOrFail();
+        $this->assertSame('center', $umkm->deskripsi_singkat_alignment);
+        $this->assertSame('Kue rumahan dengan bahan pilihan', $umkm->deskripsi_singkat);
+        $this->assertSame('right', $umkm->deskripsi_lengkap_alignment);
+        $this->assertSame('Usaha kue rumahan yang dibuat setiap pagi.', $umkm->deskripsi_lengkap);
         $this->assertSame('Bolu Pisang', $umkm->products->first()->nama_produk);
         $this->get(route('pages.potensi'))->assertDontSee('Dapur Contoh');
 
         $productId = $umkm->products->first()->id;
         $this->put(route('admin.umkm.update', $umkm), [
             'nama_usaha' => 'Dapur Contoh Baru', 'kategori' => 'Kuliner', 'status' => 'terbit',
+            'deskripsi_singkat' => 'Kue dibuat setiap hari', 'deskripsi_singkat_alignment' => 'justify',
+            'deskripsi_lengkap' => 'Kami menggunakan bahan pilihan lokal.', 'deskripsi_lengkap_alignment' => 'center',
             'products' => [['id' => $productId, 'nama_produk' => 'Bolu Pisang', 'harga' => 27000, 'satuan' => 'per loyang', 'tersedia' => 0]],
         ])->assertRedirect(route('admin.umkm.index'));
 
         $umkm->refresh()->load('products');
         $this->assertSame('Dapur Contoh Baru', $umkm->nama_usaha);
+        $this->assertSame('justify', $umkm->deskripsi_singkat_alignment);
+        $this->assertSame('center', $umkm->deskripsi_lengkap_alignment);
+        $this->assertSame('Kami menggunakan bahan pilihan lokal.', $umkm->deskripsi_lengkap);
         $this->assertSame($productId, $umkm->products->first()->id);
         $this->assertSame(27000, $umkm->products->first()->harga);
         $this->assertFalse($umkm->products->first()->tersedia);
         $this->assertCount(1, $umkm->products);
-        $this->get(route('pages.potensi'))->assertSee('Dapur Contoh Baru');
+        $this->actingAs($admin)->get(route('admin.umkm.edit', $umkm))
+            ->assertOk()
+            ->assertSee('style="text-align: justify"', false)
+            ->assertSee('style="text-align: center"', false)
+            ->assertSee('Kue dibuat setiap hari');
+        $this->get(route('pages.potensi'))->assertSee('Dapur Contoh Baru')->assertSee('text-align: justify', false);
+        $this->get(route('pages.umkm.show', $umkm->slug))
+            ->assertOk()
+            ->assertSee('text-align: center', false)
+            ->assertSee('Kami menggunakan bahan pilihan lokal.');
     }
 
     public function test_admin_can_search_and_filter_umkm_records(): void

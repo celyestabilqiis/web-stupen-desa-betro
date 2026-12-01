@@ -49,6 +49,8 @@ class PageMigrationTest extends TestCase
         $this->get(route('pages.home'))
             ->assertOk()
             ->assertSee('PEMERINTAH DESA BETRO')
+            ->assertSee('id="footer-identity-title"', false)
+            ->assertSee('alt="Lambang Desa Betro"', false)
             ->assertSee('Hubungi Kami')
             ->assertSee('Telepon/WhatsApp')
             ->assertSee('Email resmi')
@@ -64,6 +66,15 @@ class PageMigrationTest extends TestCase
             ->assertSee('aria-label="YouTube"', false)
             ->assertSee('aria-label="WhatsApp"', false)
             ->assertSee('&copy; 2026 Desa Betro. All rights reserved.', false);
+    }
+
+    public function test_homepage_hero_displays_one_welcome_heading(): void
+    {
+        $response = $this->get(route('pages.home'))->assertOk();
+        $content = $response->getContent();
+
+        $this->assertSame(1, substr_count($content, 'Selamat Datang di Website Resmi Desa Betro'));
+        $this->assertSame(1, preg_match('/<h1[^>]*class="[^"]*home-hero-title[^\"]*"[^>]*>/', $content));
     }
 
     public function test_homepage_keeps_archive_content_without_the_region_section(): void

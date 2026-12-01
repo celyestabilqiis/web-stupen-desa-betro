@@ -23,6 +23,7 @@
 }
 
 html {
+  font-size: 17px;
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
 }
@@ -79,6 +80,49 @@ button:hover {
 .tiptap a {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* Tabel artikel arsip: tetap berada di kartu dan dapat digeser pada layar sempit. */
+.article-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.article-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  color: #374151;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  table-layout: auto;
+}
+
+.article-content caption {
+  padding: 0.5rem 0.75rem;
+  color: #4b5563;
+  font-weight: 600;
+  text-align: left;
+}
+
+.article-content th,
+.article-content td {
+  min-width: 7rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #d1d5db;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.article-content th {
+  background: #f3f4f6;
+  color: #1f2937;
+  font-weight: 700;
 }
 
 ::-webkit-scrollbar {
@@ -192,8 +236,8 @@ body[data-page="home"] .site-header>div:first-child>div {
 }
 
 body[data-page="home"] .site-header.nav-scrolled>div:first-child>div {
-  min-height: 74px !important;
-  height: 74px !important;
+  min-height: 82px !important;
+  height: 82px !important;
 }
 
 body[data-page="home"] .site-header .village-logo-frame {
@@ -231,8 +275,8 @@ body[data-page="home"] .site-header.nav-scrolled a>div:nth-child(2) span:first-c
 }
 
 .site-header>div:first-child>div {
-  min-height: 104px;
-  height: 104px !important;
+  min-height: 112px;
+  height: 112px !important;
 }
 
 .village-logo-frame {
@@ -633,54 +677,11 @@ body[data-page="home"] .site-header.nav-scrolled a>div:nth-child(2) span:first-c
 }
 
 .home-main #beranda .home-hero-title {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.home-main #beranda .home-title-line {
   display: block;
-  width: fit-content;
-  white-space: nowrap;
-}
-
-.home-main #beranda .home-title-line-main {
-  animation: homeTitleMain .9s cubic-bezier(.2, .75, .25, 1) both;
-}
-
-.home-main #beranda .home-title-line-accent {
-  margin-top: .08em;
-  color: #fff;
-  animation: homeTitleAccent 1.05s .18s cubic-bezier(.2, .75, .25, 1) both;
-  text-shadow: 0 7px 28px rgba(57, 9, 17, .32);
-}
-
-@keyframes homeTitleMain {
-  from {
-    opacity: 0;
-    transform: translateY(-18px);
-    filter: blur(5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes homeTitleAccent {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(.96);
-    letter-spacing: -.08em;
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    letter-spacing: -.045em;
-  }
+  margin-inline: auto;
+  text-wrap: balance;
+  line-height: 1.16 !important;
+  letter-spacing: -.035em !important;
 }
 
 .home-main #beranda p {
@@ -1063,7 +1064,7 @@ footer {
 .village-footer {
   padding-top: 48px !important;
   padding-bottom: 20px !important;
-  font-size: 14px !important;
+  font-size: 15px !important;
 }
 
 .village-footer .max-w-7xl>.grid {
@@ -1073,7 +1074,7 @@ footer {
 
 .village-footer p {
   margin-bottom: 0;
-  font-size: 13px !important;
+  font-size: 14px !important;
   line-height: 1.7 !important;
 }
 
@@ -1102,7 +1103,45 @@ footer {
 }
 
 .village-footer .text-xs {
-  font-size: 12px !important;
+  font-size: 13px !important;
+}
+
+.village-footer #footer-identity-title {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  color: #fff !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible;
+  font-size: 16px !important;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: .015em;
+  text-wrap: balance;
+}
+
+.village-footer #footer-identity-title::selection {
+  color: #fff;
+  background: transparent;
+}
+
+.footer-identity-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-identity-copy {
+  min-width: 0;
+}
+
+.footer-identity-logo {
+  width: 48px;
+  height: 48px;
 }
 
 .village-footer .text-lg {
@@ -1619,14 +1658,14 @@ footer .text-brand-300\/60 {
   }
 
   .site-header>div:first-child>div {
-    min-height: 70px;
-    height: 70px !important;
+    min-height: 78px;
+    height: 78px !important;
   }
 
   body[data-page="home"] .site-header.nav-scrolled>div:first-child>div,
   body[data-page="home"] .site-header.nav-menu-open>div:first-child>div {
-    min-height: 60px !important;
-    height: 60px !important;
+    min-height: 68px !important;
+    height: 68px !important;
   }
 
   .village-logo-frame {
@@ -1745,7 +1784,6 @@ footer .text-brand-300\/60 {
     transition-duration: .01ms !important;
   }
 }
-
 
 /* Halaman Informasi: hero dan konten desa */
 .information-page {
@@ -3050,18 +3088,6 @@ body[data-page="informasi"] .section-separator h2 {
 }
 
 @media (max-width: 640px) {
-  .home-main #beranda .home-title-line {
-    white-space: normal;
-  }
-
-  .home-main #beranda .home-title-line-main {
-    max-width: 330px;
-  }
-
-  .home-main #beranda .home-title-line-accent {
-    margin-top: .12em;
-  }
-
   .profile-page {
     padding-top: 25px !important;
   }
@@ -4076,6 +4102,252 @@ body[data-page="informasi"] .section-separator h2 {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+}
+
+/* Accessible type scale shared by all public pages. */
+body {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+body .text-xs,
+body [class~="text-[10px]"],
+body [class~="text-[11px]"],
+body [class~="text-[9px]"] {
+  font-size: 16px !important;
+  line-height: 1.45;
+}
+
+body .text-sm {
+  font-size: 18px !important;
+  line-height: 1.55;
+}
+
+body .text-base {
+  font-size: 19px !important;
+  line-height: 1.45;
+}
+
+body .text-lg {
+  font-size: 21px !important;
+  line-height: 1.4;
+}
+
+body .text-xl {
+  font-size: 23px !important;
+  line-height: 1.35;
+}
+
+.village-footer,
+.village-footer p,
+.village-footer ul {
+  font-size: 17px !important;
+}
+
+.village-footer #footer-identity-title {
+  font-size: 16px !important;
+}
+
+.village-footer .text-xs {
+  font-size: 16px !important;
+}
+
+.village-footer .text-lg {
+  font-size: 21px !important;
+}
+
+.village-footer h4,
+.footer-map {
+  font-size: 16px !important;
+}
+
+.gov-topbar {
+  font-size: 16px !important;
+  letter-spacing: .03em;
+}
+
+/* Larger, consistent labels for every public navigation state. */
+.site-header nav[data-primary-nav] {
+  gap: clamp(8px, 1vw, 14px) !important;
+}
+
+.site-header nav[data-primary-nav] > a:not(.nav-admin-btn),
+.site-header nav[data-primary-nav] > .nav-dropdown > a {
+  padding: 10px 5px;
+  font-size: 17px !important;
+  line-height: 1.35;
+}
+
+.site-header nav[data-primary-nav] .nav-admin-btn {
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 17px !important;
+  line-height: 1.3;
+}
+
+.site-header nav[data-primary-nav] .nav-admin-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.site-header nav[data-primary-nav] > .nav-dropdown > a svg {
+  width: 16px;
+  height: 16px;
+}
+
+.site-header .dropdown-item {
+  display: block;
+  padding: 10px 14px;
+  font-size: 16px !important;
+  line-height: 1.4;
+}
+
+#mobileMenu > a,
+#mobileMenu .mobile-parent-link,
+#mobileMenu #mobileSubmenu a,
+#mobileMenu .nav-admin-btn-mobile {
+  font-size: 17px !important;
+  line-height: 1.45;
+}
+
+#mobileMenu > a,
+#mobileMenu #mobileSubmenu a {
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+
+#mobileMenu .nav-admin-btn-mobile {
+  padding: 12px 14px;
+}
+
+.site-header a .text-xs {
+  font-size: 14px !important;
+  line-height: 1.3;
+}
+
+#mobileMenu #mobileDropdownBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .site-header nav[data-primary-nav] {
+    gap: 4px !important;
+  }
+
+  .site-header nav[data-primary-nav] > a:not(.nav-admin-btn),
+  .site-header nav[data-primary-nav] > .nav-dropdown > a {
+    padding-right: 3px;
+    padding-left: 3px;
+  }
+
+  .site-header nav[data-primary-nav] .nav-admin-btn {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+}
+
+/* Public content that previously used undersized component-specific labels. */
+.welcome-copy > p,
+.profile-hero-copy > p,
+.custom-modal-panel p,
+.auth-visual-copy > p,
+.home-transparency-heading p,
+.information-agenda-heading p,
+.profile-section-heading > p,
+.profile-no-results p,
+.profile-contact-cta p {
+  font-size: 18px !important;
+  line-height: 1.7;
+}
+
+.page-breadcrumb,
+.eyebrow,
+.home-section-kicker,
+.information-hero-kicker,
+.information-section-kicker,
+.information-section-number,
+.profile-eyebrow,
+.profile-section-kicker,
+.profile-heading-caption,
+.profile-person-summary,
+.profile-group-heading p,
+.profile-card-role,
+.profile-role-chip,
+.profile-hero-note,
+.profile-button-primary,
+.profile-button-secondary,
+.profile-button-light,
+.profile-button-outline,
+.information-hero-actions a,
+.auth-eyebrow,
+.auth-back-link,
+.auth-card-heading p,
+.auth-mode-button,
+.auth-field label,
+.auth-field-error,
+.auth-label-row a,
+.auth-remember,
+.auth-submit,
+.auth-message,
+.auth-card-foot,
+.auth-bottom-note {
+  font-size: 16px !important;
+  line-height: 1.5;
+}
+
+.welcome-avatar,
+.welcome-signature strong,
+.welcome-signature div span,
+.welcome-visual-caption strong,
+.welcome-visual-caption div span,
+.transparency-card-top span,
+.transparency-card-top strong,
+.transparency-card-bottom,
+.transparency-link,
+.profile-stat strong,
+.profile-stat small,
+.profile-leader-subtitle,
+.profile-detail-button,
+.profile-search input,
+.profile-group-number,
+.profile-role-chip {
+  font-size: 16px !important;
+  line-height: 1.45;
+}
+
+.auth-brand strong,
+.auth-brand small,
+.auth-kicker,
+.auth-trust-note strong,
+.auth-trust-note small,
+.auth-copyright,
+.auth-input-wrap input,
+.auth-label-row a,
+#pengaduanModal label {
+  font-size: 16px !important;
+  line-height: 1.5;
+}
+
+.home-main #beranda .home-hero-title {
+  font-size: clamp(2.35rem, 5vw, 4rem) !important;
+  line-height: 1.16 !important;
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .site-header a .text-xs {
+    font-size: 16px !important;
+  }
+
+  .site-header nav[data-primary-nav] {
+    gap: 10px !important;
+  }
+
+  .home-main #beranda .home-hero-title {
+    font-size: clamp(2.25rem, 10vw, 3.1rem) !important;
+    line-height: 1.18 !important;
   }
 }
 

@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 class Umkm extends Model
 {
-    protected $fillable = ['nama_usaha', 'slug', 'kategori', 'nama_pemilik', 'alamat', 'deskripsi_singkat', 'deskripsi_lengkap', 'tahun_berdiri', 'jam_operasional', 'whatsapp', 'foto', 'latitude', 'longitude', 'is_demo', 'status'];
+    protected $fillable = ['nama_usaha', 'slug', 'kategori', 'nama_pemilik', 'alamat', 'deskripsi_singkat', 'deskripsi_singkat_alignment', 'deskripsi_lengkap', 'deskripsi_lengkap_alignment', 'tahun_berdiri', 'jam_operasional', 'whatsapp', 'foto', 'latitude', 'longitude', 'is_demo', 'status'];
 
     protected function casts(): array
     {
